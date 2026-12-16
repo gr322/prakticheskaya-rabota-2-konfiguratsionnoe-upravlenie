@@ -1,7 +1,7 @@
 import sys
 
 from .config import arguments
-from .graph import build
+from .graph import build, load_order
 
 
 def main():
@@ -11,6 +11,8 @@ def main():
         print(name, "->", ", ".join(children) or "-")
     for path in graph.cycles:
         print("Цикл:", " -> ".join(path), file=sys.stderr)
+    if args.order:
+        print("Порядок:", " -> ".join(load_order(graph)))
 
 
 if __name__ == "__main__":

@@ -33,3 +33,12 @@
     sh run.sh --test -r examples/cycle.json -p A -v 1
     sh run.sh --test -r examples/leaf.json -p A -v 1
     sh run.sh --test -r examples/self.json -p A -v 1
+
+## Этап 4. Порядок загрузки
+
+    sh run.sh --test -r examples/diamond.json -p A -v 1 --order
+    sh run.sh --test -r examples/leaf.json -p A -v 1 --order
+    sh run.sh --test -r examples/cycle.json -p A -v 1 --order
+
+В четвёртом коммите режим --order выводит D, B, C, A для ромба и A для листа.
+При цикле порядок не определён. См. [сравнение с NuGet](comparison.md).

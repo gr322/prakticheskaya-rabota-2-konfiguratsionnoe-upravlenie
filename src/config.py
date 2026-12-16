@@ -40,6 +40,7 @@ def arguments(argv=None):
     cli.add_argument("--test", action="store_true", help="локальный граф")
     cli.add_argument("--ascii", action="store_true", help="дерево в терминале")
     cli.add_argument("--framework", default="net8.0", help="целевая платформа")
+    cli.add_argument("--order", action="store_true", help="порядок загрузки")
     args = cli.parse_args(argv)
     try:
         validate(args)

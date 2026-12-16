@@ -68,3 +68,9 @@ def build(args):
     feed = NuGet(args.repo, args.framework)
     root = feed.package(args.package, args.version)
     return Graph(root).visit(feed.children)
+
+
+def load_order(graph):
+    if graph.cycles:
+        raise ValueError("при цикле полный порядок загрузки невозможен")
+    return graph.finished.copy()

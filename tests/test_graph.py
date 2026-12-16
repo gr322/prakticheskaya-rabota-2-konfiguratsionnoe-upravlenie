@@ -33,3 +33,11 @@ class GraphTests(unittest.TestCase):
         data = {"A": ["B", "B"], "B": []}
         graph = Graph("A").visit(data.__getitem__)
         self.assertEqual(graph.edges["A"], ["B"])
+
+    def test_order(self):
+        from src.graph import load_order
+
+        self.assertEqual(load_order(self.example("diamond")), list("DBCA"))
+        self.assertEqual(load_order(self.example("leaf")), ["A"])
+        with self.assertRaises(ValueError):
+            load_order(self.example("cycle"))
