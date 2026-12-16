@@ -39,6 +39,7 @@ def arguments(argv=None):
     cli.add_argument("-v", "--version", required=True, help="версия")
     cli.add_argument("--test", action="store_true", help="локальный граф")
     cli.add_argument("--ascii", action="store_true", help="дерево в терминале")
+    cli.add_argument("--framework", default="net8.0", help="целевая платформа")
     args = cli.parse_args(argv)
     try:
         validate(args)

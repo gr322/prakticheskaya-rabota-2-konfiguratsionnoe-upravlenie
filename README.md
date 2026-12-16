@@ -13,3 +13,10 @@
     sh run.sh -p A -v 1 --test -r missing.json
     sh run.sh -p A -v 1 --ascii=no
     sh run.sh -p A -v 1 --test=yes
+
+## Этап 2. Прямые зависимости
+
+    sh run.sh -p Microsoft.Extensions.Configuration -v 8.0.0
+
+В версии второго этапа программа находит PackageBaseAddress в индексе NuGet v3,
+загружает XML указанной версии и выводит прямые зависимости для net8.0.
