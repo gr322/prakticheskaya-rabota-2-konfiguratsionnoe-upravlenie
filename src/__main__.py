@@ -1,12 +1,16 @@
+import sys
+
 from .config import arguments
-from .nuget import NuGet
+from .graph import build
 
 
 def main():
     args = arguments()
-    feed = NuGet(args.repo, args.framework)
-    for name, spec in feed.direct(feed.package(args.package, args.version)):
-        print(name, spec)
+    graph = build(args)
+    for name, children in graph.edges.items():
+        print(name, "->", ", ".join(children) or "-")
+    for path in graph.cycles:
+        print("Цикл:", " -> ".join(path), file=sys.stderr)
 
 
 if __name__ == "__main__":
