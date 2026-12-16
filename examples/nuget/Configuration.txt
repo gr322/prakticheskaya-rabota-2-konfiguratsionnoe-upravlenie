@@ -1,0 +1,4 @@
+Microsoft.Extensions.Configuration@8.0.0
+|-- Microsoft.Extensions.Configuration.Abstractions@8.0.0
+|   +-- Microsoft.Extensions.Primitives@8.0.0
++-- Microsoft.Extensions.Primitives@8.0.0 [ref]

@@ -1,0 +1,17 @@
+Проект "Demo" содержит следующие ссылки на пакеты
+   [net8.0]:
+   Пакет верхнего уровня                            Запрошено   Разрешено
+   > Microsoft.Extensions.Configuration.Binder      8.0.0       8.0.0
+
+   Транзитивный пакет                                     Разрешено
+   > Microsoft.Extensions.Configuration.Abstractions      8.0.0
+   > Microsoft.Extensions.Primitives                      8.0.0
+
+Проект 'Demo' имеет следующие графы зависимостей для 'Microsoft.Extensions.Primitives':
+
+  [net8.0]
+   │
+   └─ Microsoft.Extensions.Configuration.Binder (v8.0.0)
+      └─ Microsoft.Extensions.Configuration.Abstractions (v8.0.0)
+         └─ Microsoft.Extensions.Primitives (v8.0.0)
+

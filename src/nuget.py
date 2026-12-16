@@ -1,5 +1,6 @@
 import json
 import re
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
@@ -12,6 +13,15 @@ TIMEOUT = 25
 
 
 def fetch(url):
+    try:
+        return download(url)
+    except HTTPError:
+        raise
+    except OSError:
+        return download(url)
+
+
+def download(url):
     if not url.startswith(("https://", "http://")):
         raise ValueError("нужен источник HTTP(S)")
     request = Request(url, headers={"User-Agent": "StudyGraph/1.0"})

@@ -36,3 +36,30 @@ restore дополнительно указаны --source ../offline и -p:NuGe
 для трёх корней, Primitives, Configuration.Abstractions и
 DependencyInjection.Abstractions. Анализатор отдельно читал метаданные
 с api.nuget.org. Он не использует файлы SDK для построения графа.
+
+## Сравнение графов
+
+Для проверки прочитаны все ключи раздела targets/net8.0 файла project.assets.json
+и поля dependencies каждого ключа. Для каждого проекта совпали имена, версии
+и множества исходящих рёбер. Все вершины в этих примерах имеют версию 8.0.0.
+
+| Пакет | Узлы | Рёбра | Что показывает dotnet nuget why |
+| --- | ---: | ---: | --- |
+| [Configuration](examples/nuget/Configuration.sdk.txt) | 3 | 3 | Два пути к Primitives, напрямую и через Configuration.Abstractions |
+| [Configuration.Binder](examples/nuget/Configuration.Binder.sdk.txt) | 3 | 2 | Один путь к Primitives через Configuration.Abstractions |
+| [Options](examples/nuget/Options.sdk.txt) | 3 | 2 | Две независимые зависимости, для каждой выполнен отдельный запрос |
+
+Команда dotnet list package --include-transitive делит пакеты на прямые
+и транзитивные относительно проекта Demo. Его единственная прямая ссылка
+становится корнем нашего графа. Сам проект Demo на диаграмму не попадает.
+
+Команда dotnet nuget why выводит пути только к указанному пакету.
+Для Options второй запрос был выполнен для Microsoft.Extensions.DependencyInjection.Abstractions.
+В дереве Configuration штатная команда дважды показывает Primitives.
+В SVG один узел имеет две входящие стрелки. В ASCII повтор обозначен [ref].
+Набор связей совпадает, различается способ представления.
+
+Для более сложных проектов совпадение не гарантируется. Анализатор выбирает
+минимальную допустимую версию отдельно для каждого ребра. У NuGet есть
+правила разрешения конфликтов на уровне проекта. Объединение требований
+к разным версиям и все правила совместимости платформ здесь не реализованы.

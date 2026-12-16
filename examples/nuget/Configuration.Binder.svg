@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="348" viewBox="0 0 736 348" font-family="monospace">
+  <defs>
+    <marker id="red" markerWidth="7" markerHeight="7" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#bf3635" />
+    </marker>
+    <marker id="green" markerWidth="7" markerHeight="7" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#126858" />
+    </marker>
+  </defs>
+  <rect width="736" height="348" fill="#f1f6fa" />
+  <text x="22" y="35" font-size="15" fill="#123857">Узлы: 3   Связи: 2   Циклы DFS: 0</text>
+  <rect x="22" y="68" width="578" height="64" rx="10" fill="#123857" stroke="#90aebc" />
+  <text x="40" y="96" fill="white" font-size="15" font-weight="bold">Microsoft.Extensions.Configuration.Binder</text>
+  <text x="40" y="118" fill="#9af2d4" font-size="13">8.0.0</text>
+  <path d="M600 110 H636 V182 H600" fill="none" stroke="#126858" stroke-width="2" marker-end="url(#green)" />
+  <rect x="22" y="160" width="578" height="64" rx="10" fill="white" stroke="#90aebc" />
+  <text x="40" y="188" fill="#123857" font-size="15" font-weight="bold">Microsoft.Extensions.Configuration.Abstractions</text>
+  <text x="40" y="210" fill="#126858" font-size="13">8.0.0</text>
+  <path d="M600 202 H655 V274 H600" fill="none" stroke="#126858" stroke-width="2" marker-end="url(#green)" />
+  <rect x="22" y="252" width="578" height="64" rx="10" fill="white" stroke="#90aebc" />
+  <text x="40" y="280" fill="#123857" font-size="15" font-weight="bold">Microsoft.Extensions.Primitives</text>
+  <text x="40" y="302" fill="#126858" font-size="13">8.0.0</text>
+</svg>
